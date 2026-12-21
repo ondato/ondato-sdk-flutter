@@ -27,7 +27,6 @@ class OndatoServiceConfiguration {
   final OndatoFlowConfiguration? flowConfiguration;
   final OndatoIosAppearance? appearance;
   final OndatoLoggingLevel loggingLevel;
-  final String? consentTimeout;
 
   OndatoServiceConfiguration({
     required this.identificationId,
@@ -37,7 +36,6 @@ class OndatoServiceConfiguration {
     this.mode = OndatoEnvironment.test,
     this.language = OndatoLanguage.en,
     this.loggingLevel = OndatoLoggingLevel.error,
-    this.consentTimeout,
   });
 
   Map<String, dynamic> toMap() {
@@ -49,7 +47,6 @@ class OndatoServiceConfiguration {
       'identificationId': identificationId,
       'loggingLevel': loggingLevel.toMap(),
       'jsonConfiguration': jsonConfiguration,
-      'consentTimeout': consentTimeout
     };
   }
 }
@@ -67,16 +64,11 @@ class OndatoFlowConfiguration {
   // Should switch primary and secondary buttons places
   bool switchPrimaryButtonsDisplay;
 
-  // Disable the consent validation rule where the user needs to scroll to the bottom of the text in order to enable "I agree" button
-  bool disableScrollToBottomConsentRule; 
-
   OndatoFlowConfiguration({
     this.skipRegistrationIfDriverLicense = false,
     this.showNoNetworkScreen = true,
     this.disablePdfFileUpload = false,
     this.switchPrimaryButtonsDisplay = false,
-
-    this.disableScrollToBottomConsentRule = false
   });
 
   Map<String, dynamic> toMap() {
@@ -85,7 +77,6 @@ class OndatoFlowConfiguration {
       'showNoNetworkScreen': showNoNetworkScreen,
       'disablePdfFileUpload': disablePdfFileUpload,
       'switchPrimaryButtonsDisplay': switchPrimaryButtonsDisplay,
-      'disableScrollToBottomConsentRule': disableScrollToBottomConsentRule
     };
   }
 
@@ -95,7 +86,6 @@ class OndatoFlowConfiguration {
       showNoNetworkScreen: map['showNoNetworkScreen'],
       disablePdfFileUpload: map['disablePdfFileUpload'],
       switchPrimaryButtonsDisplay: map['switchPrimaryButtonsDisplay'],
-      disableScrollToBottomConsentRule: map['disableScrollToBottomConsentRule']
     );
   }
 }

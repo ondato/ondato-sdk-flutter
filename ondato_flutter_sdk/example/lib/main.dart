@@ -3,7 +3,7 @@
 import 'dart:core';
 import 'dart:developer';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:ondato_flutter_sdk/ondato_config.dart';
 import 'package:ondato_flutter_sdk/ondato_flutter.dart';
 
@@ -17,7 +17,7 @@ class MyApp extends StatefulWidget {
 }
 
 class _MyAppState extends State<MyApp> {
-  String yourIdentificationId = '<your identification ID>';
+  String yourIdentificationId = '01a298c2-72ac-7a99-abf0-d117834019b7';
   bool ondatoInitialized = false;
   String? jsonConfiguration;
 
@@ -39,9 +39,7 @@ class _MyAppState extends State<MyApp> {
           showNoNetworkScreen: true,
           disablePdfFileUpload: false,
           switchPrimaryButtonsDisplay: false,
-          disableScrollToBottomConsentRule: false,
         ),
-        consentTimeout: "10000",
         appearance: OndatoIosAppearance(
           errorColor: Colors.orange,
           progressColor: Colors.orange,
