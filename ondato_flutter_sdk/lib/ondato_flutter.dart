@@ -9,21 +9,34 @@ class OndatoFlutter {
   static bool? _isInit = false;
 
   static Future<String?> get platformVersion async {
-    final String? version = await _channel.invokeMethod(_OndatoSdkChannel.getPlatformVersion);
+    final String? version = await _channel.invokeMethod(
+      _OndatoSdkChannel.getPlatformVersion,
+    );
     return version;
   }
 
   static Future<bool?> init(OndatoServiceConfiguration config) async {
-    _isInit = await _channel.invokeMethod<bool>(_OndatoSdkChannel.initialSetup, config.toMap());
+    _isInit = await _channel.invokeMethod<bool>(
+      _OndatoSdkChannel.initialSetup,
+      config.toMap(),
+    );
     return _isInit;
   }
 
   static Future<String?> startIdentification() async {
-    final result = await _channel.invokeMethod(_OndatoSdkChannel.startIdentification);
-    if (result.containsKey('error')) {
-      throw OndatoException(result['identificationId'], result['error']);
+    final result = await _channel.invokeMapMethod<String, dynamic>(
+      _OndatoSdkChannel.startIdentification,
+    );
+    if (result == null) {
+      throw StateError('The native SDK returned no identification result');
     }
-    return result['identificationId'];
+    if (result.containsKey('error')) {
+      throw OndatoException(
+        result['identificationId'] as String?,
+        result['error'],
+      );
+    }
+    return result['identificationId'] as String?;
   }
 }
 

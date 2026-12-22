@@ -40,10 +40,6 @@ class _MyAppState extends State<MyApp> {
           disablePdfFileUpload: false,
           switchPrimaryButtonsDisplay: false,
         ),
-        appearance: OndatoIosAppearance(
-          errorColor: Colors.orange,
-          progressColor: Colors.orange,
-        ),
       ),
     );
 
@@ -59,7 +55,7 @@ class _MyAppState extends State<MyApp> {
       log('Success with ${identificationId!} IdentificationId');
     } catch (e) {
       if (e is OndatoException) {
-        log('Exception ${e.error.toString()}');
+        log('Exception ${e.error?.name}: ${e.errorMessage}');
       } else {
         log(e.toString());
       }
