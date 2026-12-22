@@ -55,7 +55,7 @@ flutter:
   uses-material-design: true
 
   config:
-    enable-swift-package-manager: false
+    enable-swift-package-manager: true
   # To add assets to your application, add an assets section, like this:
   # assets:
   #   - lorem_ipsum_logo.jpg

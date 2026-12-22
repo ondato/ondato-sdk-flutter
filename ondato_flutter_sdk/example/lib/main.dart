@@ -17,7 +17,7 @@ class MyApp extends StatefulWidget {
 }
 
 class _MyAppState extends State<MyApp> {
-  String yourIdentificationId = '01a298c2-72ac-7a99-abf0-d117834019b7';
+  String yourIdentificationId = '<your identification ID>';
   bool ondatoInitialized = false;
   String? jsonConfiguration;
 
@@ -66,16 +66,15 @@ class _MyAppState extends State<MyApp> {
   Widget build(BuildContext context) {
     return MaterialApp(
       home: Scaffold(
-        appBar: AppBar(
-          title: const Text('Ondato Flutter example app'),
-        ),
+        appBar: AppBar(title: const Text('Ondato Flutter example app')),
         body: Center(
-            child: ondatoInitialized
-                ? TextButton(
-                    onPressed: () => startIdentification(),
-                    child: Text('Start Identification'),
-                  )
-                : CircularProgressIndicator()),
+          child: ondatoInitialized
+              ? TextButton(
+                  onPressed: () => startIdentification(),
+                  child: Text('Start Identification'),
+                )
+              : CircularProgressIndicator(),
+        ),
       ),
     );
   }
