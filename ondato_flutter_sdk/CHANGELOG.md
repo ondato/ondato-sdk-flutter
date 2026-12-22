@@ -1,3 +1,15 @@
+## 3.7.0
+- feat: Updated Android to 3.7.0
+- feat: Bumped up AGP version to 9.5.1, Kotlin to 2.3.20.
+- feat: Updated iOS to 3.7.0
+- **BREAKING**: iOS plugin is distributed with Swift Package Manager only; the CocoaPods podspec was removed. Flutter's Swift Package Manager support must be enabled;
+- **BREAKING**: Minimum supported iOS version is 15.0;
+- **BREAKING**: `OndatoError` now mirrors the native SDK errors and has the same values on Android and iOS: `badFlowSetup`, `consentDeclined`, `failureExit`, `invalidID`, `unauthorized`, `internalServerError`, `aborted`, `nfcNotSupported`, `recorderFailure`, `tooManyAttempts`, `noAvailableDocumentTypes`, `generic`. The previous platform-specific values were removed;
+- feat: `OndatoException` exposes `errorMessage` (same native SDK message on both platforms);
+- **BREAKING**: Removed `OndatoIosAppearance` and `OndatoServiceConfiguration.appearance`, which had no effect; use `jsonConfiguration` for theming on both platforms;
+- fix(iOS): `showNoNetworkScreen`, `switchPrimaryButtonsDisplay` and `loggingLevel` are now applied;
+- fix(iOS): an invalid `jsonConfiguration` now makes `init` fail with a `PlatformException` instead of being silently ignored;
+
 ## 3.6.3
 - feat: Updated Android to 3.6.3
 - feat: Updated iOS to 3.6.3

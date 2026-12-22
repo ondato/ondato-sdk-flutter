@@ -41,14 +41,30 @@ ondato_flutter_sdk:
 
 ### iOS
 
-1. In the same `ios/Podfile` add `platform :ios, '13.0'` at the top of the file;
+The iOS plugins are distributed with Swift Package Manager only; there are no CocoaPods podspecs.
 
-2. Add camera usage description in `ios/Runner/Info.plist`:
+1. Enable Flutter's Swift Package Manager support, if it isn't enabled already. Either run `flutter config --enable-swift-package-manager`, or add this to your app's `pubspec.yaml`:
+
+```yaml
+flutter:
+  config:
+    enable-swift-package-manager: true
+```
+
+2. Set the iOS deployment target to 15.0 or higher (Xcode: Runner target → General → Minimum Deployments). If your app still has a `Podfile` for other plugins, set `platform :ios, '15.0'` there as well.
+
+3. Add camera usage description in `ios/Runner/Info.plist`:
 
 ```
 <key>NSCameraUsageDescription</key>
 	<string>Required for document and facial capture</string>
 ```
+
+> **Simulator:** the Ondato iOS SDK ships arm64-only simulator binaries. Use an Apple Silicon Mac and run on a simulator with `flutter run`. `flutter build ios --simulator` builds every simulator architecture and fails with `unsupported Swift architecture`; Intel Macs and Rosetta simulators aren't supported.
+
+#### Migrating from CocoaPods
+
+If you integrated an earlier version through CocoaPods, remove the Ondato-specific workarounds from your `Podfile` (for example `EXCLUDED_ARCHS[sdk=iphonesimulator*]` and the `lottie-ios` `BUILD_LIBRARY_FOR_DISTRIBUTION` setting), then run `flutter clean` and `flutter pub get`. Flutter adds the Swift packages to your Xcode project on the next build. If no other plugin needs CocoaPods, you can remove CocoaPods from the project entirely (`pod deintegrate`).
 
 ### Use plugin
 
@@ -57,8 +73,8 @@ Add your identification ID, start the application and press the button to start 
 > **Important:** An identification ID can only be used once. Create a new identification ID (via the Ondato API) for every identification session. If you start the SDK with an ID that has already been used, the SDK will close with an error.
 
 ```dart
-import 'package:ondato_flutter/ondato_config.dart';
-import 'package:ondato_flutter/ondato_flutter.dart';
+import 'package:ondato_flutter_sdk/ondato_config.dart';
+import 'package:ondato_flutter_sdk/ondato_flutter.dart';
 ...
 String yourIdentificationId = 'YOUR_IDENTIFICATION_ID';
 
@@ -72,11 +88,6 @@ OndatoFlutter.init(
       showNoNetworkScreen: true,
       disablePdfFileUpload: false,
       switchPrimaryButtonsDisplay: false,
-      disableScrollToBottomConsentRule: false,
-    ),
-    appearance: OndatoIosAppearance( // customisation of UI elements for iOS
-      errorColor: Colors.orange,
-      progressColor: Colors.orange,
     ),
   ),
 );
@@ -90,9 +101,34 @@ TextButton(
 ...
 ```
 
+### Handle errors
+
+`OndatoFlutter.startIdentification()` returns the identification ID on success and throws an `OndatoException` when the flow ends with an error:
+
+```dart
+try {
+  final identificationId = await OndatoFlutter.startIdentification();
+} on OndatoException catch (e) {
+  switch (e.error) {
+    case OndatoError.aborted:
+      // The user closed the flow
+      break;
+    case OndatoError.consentDeclined:
+      // The user declined the consent
+      break;
+    default:
+      print('${e.error?.name}: ${e.errorMessage}');
+  }
+}
+```
+
+`OndatoError` has the same values on Android and iOS: `badFlowSetup`, `consentDeclined`, `failureExit`, `invalidID`, `unauthorized`, `internalServerError`, `aborted`, `nfcNotSupported`, `recorderFailure`, `tooManyAttempts`, `noAvailableDocumentTypes` and `generic`.
+
+- `errorMessage` is the native SDK message, which is the same on both platforms.
+
 ## Theme Customization
 
-### Android
+The same `jsonConfiguration` is used on Android and iOS.
 
 In order to enhance the user experience on the transition between your application and the SDK, you can provide some customisation by parsing your provided JSON file to the `jsonConfiguration` parameter. The JSON file structure looks as follows:
 
@@ -436,21 +472,6 @@ In order to enhance the user experience on the transition between your applicati
   }
 }
 
-```
-
-### iOS
-
-For iOS, use `OndatoIosAppearance appearance` on `OndatoServiceConfiguration` class.
-
-Example of `OndatoIosAppearance` class:
-
-```dart
-OndatoServiceConfiguration(
-  appearance: OndatoIosAppearance(
-    errorColor: Colors.orange,
-    progressColor: Colors.orange,
-  ),
-)
 ```
 
 ## Additional Functionalities

@@ -3,7 +3,7 @@
 import 'dart:core';
 import 'dart:developer';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:ondato_flutter_sdk/ondato_config.dart';
 import 'package:ondato_flutter_sdk/ondato_flutter.dart';
 
@@ -39,12 +39,6 @@ class _MyAppState extends State<MyApp> {
           showNoNetworkScreen: true,
           disablePdfFileUpload: false,
           switchPrimaryButtonsDisplay: false,
-          disableScrollToBottomConsentRule: false,
-        ),
-        consentTimeout: "10000",
-        appearance: OndatoIosAppearance(
-          errorColor: Colors.orange,
-          progressColor: Colors.orange,
         ),
       ),
     );
@@ -61,7 +55,7 @@ class _MyAppState extends State<MyApp> {
       log('Success with ${identificationId!} IdentificationId');
     } catch (e) {
       if (e is OndatoException) {
-        log('Exception ${e.error.toString()}');
+        log('Exception ${e.error?.name}: ${e.errorMessage}');
       } else {
         log(e.toString());
       }
@@ -72,16 +66,15 @@ class _MyAppState extends State<MyApp> {
   Widget build(BuildContext context) {
     return MaterialApp(
       home: Scaffold(
-        appBar: AppBar(
-          title: const Text('Ondato Flutter example app'),
-        ),
+        appBar: AppBar(title: const Text('Ondato Flutter example app')),
         body: Center(
-            child: ondatoInitialized
-                ? TextButton(
-                    onPressed: () => startIdentification(),
-                    child: Text('Start Identification'),
-                  )
-                : CircularProgressIndicator()),
+          child: ondatoInitialized
+              ? TextButton(
+                  onPressed: () => startIdentification(),
+                  child: Text('Start Identification'),
+                )
+              : CircularProgressIndicator(),
+        ),
       ),
     );
   }
