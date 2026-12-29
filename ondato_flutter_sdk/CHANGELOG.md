@@ -1,3 +1,7 @@
+## 3.7.1
+- feat: Updated Android to 3.7.1
+- feat: Updated iOS to 3.7.1
+
 ## 3.7.0
 - feat: Updated Android to 3.7.0
 - feat: Bumped up AGP version to 9.5.1, Kotlin to 2.3.20.
