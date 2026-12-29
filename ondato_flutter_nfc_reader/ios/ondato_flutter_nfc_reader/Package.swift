@@ -12,7 +12,7 @@ let package = Package(
     ],
     dependencies: [
         .package(name: "FlutterFramework", path: "../FlutterFramework"),
-        .package(url: "https://github.com/ondato/ondato-sdk-ios.git", exact: "3.7.0")
+        .package(url: "https://github.com/ondato/ondato-sdk-ios.git", exact: "3.7.1")
     ],
     targets: [
         .target(
