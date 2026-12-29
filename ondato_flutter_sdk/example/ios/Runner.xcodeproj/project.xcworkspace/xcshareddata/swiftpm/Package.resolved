@@ -14,8 +14,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/ondato/ondato-sdk-ios.git",
       "state" : {
-        "revision" : "9e68635d3d7f8a16fef8d22d5ca9c0dc0b47fd90",
-        "version" : "3.7.0"
+        "revision" : "c20f2e92f51ea8accbb9175d86582e141e45fa91",
+        "version" : "3.7.1"
       }
     }
   ],
